@@ -1,51 +1,38 @@
 import React from "react";
-import SkillItem from "./SkillItem";
-import { skills } from "./SkillsData";
-import { IconContext } from "react-icons";
-import { SiAngular, SiFirebase, SiAndroidstudio, SiPostgresql } from "react-icons/si";
+import { motion } from "framer-motion";
+import Reveal from "../Motion/Reveal";
+import { skillGroups } from "./SkillsData";
 import './Skills.css';
-import { FaRobot, FaCogs } from "react-icons/fa";
-import { MdWifiTethering } from "react-icons/md";
-
-
-const exploredTechnologies = [
-  { name: "Angular", icon: <SiAngular /> },
-  { name: "Firebase", icon: <SiFirebase /> },
-  { name: "Android Studio", icon: <SiAndroidstudio /> },
-  {name: "PostgreSQL", icon: <SiPostgresql />},
-  {name: "Artificial Intelligence", icon: <FaRobot />},
-  {name: "Internet Of Things", icon: <MdWifiTethering />},
-  {name: "Machine Learning", icon: <FaCogs />}
-];
 
 const Skills = () => {
   return (
-    <section className="skills-section" id="skills">
+    <section className="skills-section" id="skills" data-milestone="Toolkit" data-sub="Skills & tools">
       <h2 className="skills-title">Skills & Tools</h2>
-      <p className="skills-subtitle">Technologies I use and love</p>
+      <p className="skills-subtitle">Development, AI and compliance</p>
 
       <div className="skills-grid">
-        {skills.map((skill) => (
-          <SkillItem key={skill.name} {...skill} />
+        {skillGroups.map((group, i) => (
+          <Reveal key={group.category} delay={i * 0.12}>
+          <div className="skill-item">
+            <h3 className="skill-category">{group.category}</h3>
+            <div className="skill-tags">
+              {group.items.map((item, j) => (
+                <motion.span
+                  className="skill-tag"
+                  key={item}
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + j * 0.04, type: "spring", stiffness: 260, damping: 18 }}
+                  whileHover={{ y: -3, scale: 1.08 }}
+                >
+                  {item}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+          </Reveal>
         ))}
-      </div>
-
-      {/* ✅ Now this is outside the grid and neatly below */}
-      <div className="explored-techs">
-        <h4 className="explored-title">Explored Technologies:</h4>
-        <div className="tech-icons-line">
-          <IconContext.Provider value={{ size: "1.5rem", color: "#ffaa00" }}>
-            {exploredTechnologies.map((tech, index) => (
-              <span key={index} className="tech-icon-item">
-                {tech.icon}
-                <span className="tech-name">{tech.name}</span>
-                {index < exploredTechnologies.length - 1 && (
-                  <span className="separator"> • </span>
-                )}
-              </span>
-            ))}
-          </IconContext.Provider>
-        </div>
       </div>
     </section>
   );

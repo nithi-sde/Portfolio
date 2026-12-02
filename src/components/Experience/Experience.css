@@ -145,3 +145,24 @@
     opacity: 0.9;
   }
   
+.exp-group {
+  margin: 14px 0 4px;
+  color: #14ffe9;
+  font-size: 1.05rem;
+}
+
+.timeline {
+  border-left-color: rgba(20, 255, 233, 0.15);
+}
+
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  background: linear-gradient(#14ffe9, #a56eff);
+  transform-origin: top;
+  box-shadow: 0 0 12px rgba(20, 255, 233, 0.7);
+  z-index: 1;
+}

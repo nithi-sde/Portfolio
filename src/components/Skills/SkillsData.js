@@ -1,39 +1,22 @@
-export const skills = [
+export const skillGroups = [
   {
-    name: "Java",
-    icon: "java",
-    level: 90,
-    category: "Programming Language"
+    category: "Development",
+    items: ["Java", "JavaScript", "React", "Next.js", "Spring Boot", "PostgreSQL", "Mickey (Zoho internal framework)", "Angular", "Git"],
   },
   {
-    name: "HTML, CSS, Javascript",
-    icon: "ui",
-    level: "85",
-    category: "FrontEnd"
+    category: "AI & Automation",
+    items: ["AI agents for documentation"],
   },
   {
-    name: "SQL",
-    icon: "sql",
-    level: 55,
-    category: "Database"
+    category: "Compliance & Audit",
+    items: [
+      "ISMS / QMS internal audit", "CSA STAR", "ISO 27001", "ISO 27701", "ISO 27017", "ISO 27018",
+      "ISO 9001", "ISO 22301", "ISO 27034", "TX-RAMP", "SEBI", "HIPAA", "GDPR", "DPIA",
+      "Risk assessment", "Security RFPs",
+    ],
   },
-    {
-      name: "Spring Boot",
-      icon: "springboot",
-      level: 80,
-      category: "Backend"
-    },
-    {
-      name: "React",
-      icon: "react",
-      level: 90,
-      category: "Frontend"
-    },
-    {
-      name: "Git",
-      icon: "git",
-      level: 85,
-      category: "Tools"
-    }
-  ];
-  
+  {
+    category: "Other",
+    items: ["WCAG accessibility", "Team management", "Customer communication", "Problem solving"],
+  },
+];

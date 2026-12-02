@@ -1,0 +1,187 @@
+/* ===== Sunrise-on-the-trail theme (loaded last so it overrides component styles) ===== */
+:root {
+  --bg-color: #ffb066;
+  --bg-contact: rgba(255, 247, 235, 0.72);
+  --text-color: #3a2113;
+  --text-secondary: #6b4430;
+  --accent-color: #e8590c;
+  --ink: #3a2113;
+  --ink-soft: #6b4430;
+  --orange: #e8590c;
+  --gold: #ffb703;
+  --leaf: #2f8f4e;
+  --glass: rgba(255, 248, 237, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.7);
+}
+
+html { scroll-padding-top: 90px; }
+body {
+  background-color: #ffb066;
+  color: var(--ink);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* keep content clear of the trail on the left */
+@media (min-width: 1001px) {
+  .app-content { padding-left: 104px; padding-right: 16px; }
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  background: rgba(255, 247, 235, 0.72);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px -14px rgba(120, 50, 10, 0.5);
+}
+.logo { color: var(--orange); }
+.nav-links a { color: var(--ink-soft); font-weight: 600; }
+.nav-links a:hover { color: var(--orange); }
+
+/* ---- Glass panels ---- */
+.app-content section:not(.body-section) {
+  width: min(1080px, 100%);
+  max-width: none;
+  box-sizing: border-box;
+  margin: 28px auto;
+  padding: 36px 28px;
+  background: var(--glass);
+  color: var(--ink-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 24px 50px -24px rgba(120, 50, 10, 0.45);
+}
+
+.experience h2, .skills-title, .projects h2, .certifications h2, .hobbies-title, .contact-text h2 {
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.01em;
+}
+.experience h2::after, .skills-title::after, .projects h2::after, .certifications h2::after, .hobbies-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--gold), var(--leaf));
+}
+.certifications h2 { display: block; margin: 0; }
+.experience h2 { margin: 0 0 6px; }
+.experience-sub, .skills-subtitle { color: var(--ink-soft); text-align: center; margin: 10px 0 26px; }
+
+/* ---- Hero ---- */
+.body-section { background: transparent; color: var(--ink); padding: 40px 16px 20px; }
+.body-container {
+  gap: 40px;
+  padding: 34px 38px;
+  max-width: 1080px;
+  width: min(1080px, 100%);
+  box-sizing: border-box;
+  background: rgba(255, 248, 237, 0.62);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 60px -28px rgba(120, 50, 10, 0.55);
+}
+.profile-image { border: 4px solid rgba(255, 255, 255, 0.9); box-sizing: border-box; box-shadow: 0 18px 36px -14px rgba(120, 50, 10, 0.6); }
+.body-image:hover { box-shadow: 0 0 40px rgba(255, 140, 40, 0.7); }
+.body-content h1 { color: var(--ink); font-family: Georgia, 'Times New Roman', serif; }
+.body-content p { color: var(--ink-soft); max-width: 100%; }
+.leetcode-badge { color: var(--ink); }
+.leetcode-badge a { color: var(--orange); font-weight: 700; }
+
+/* ---- Experience timeline ---- */
+.experience { overflow: visible; }
+.timeline { border-left-color: rgba(232, 89, 12, 0.2); }
+.timeline-progress { background: linear-gradient(#2f8f4e, #ffb703, #ff7a1a); box-shadow: 0 0 12px rgba(255, 140, 40, 0.7); }
+.timeline-dot { background: var(--orange); border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 140, 40, 0.3); }
+.timeline-content h3 { color: var(--ink); font-family: Georgia, 'Times New Roman', serif; }
+.timeline-content .duration { color: var(--orange); font-weight: 600; }
+.timeline-content ul li { color: var(--ink-soft); }
+.exp-group { color: var(--leaf); }
+.document-icon { color: var(--orange); }
+.document-icon:hover { color: #c2410c; }
+.custom-tooltip { background: #3a2113; color: #fff3e0; }
+
+/* ---- Skills ---- */
+.skills-section { padding: 36px 28px; }
+.skills-grid { display: block; column-count: 2; column-gap: 20px; padding: 10px 0 0; }
+.skills-grid > div { break-inside: avoid; margin-bottom: 20px; }
+@media (max-width: 700px) { .skills-grid { column-count: 1; } }
+.skill-item {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 28px -16px rgba(150, 70, 10, 0.5);
+}
+.skill-category { color: #c2410c; font-family: Georgia, serif; }
+.skill-tag { color: var(--ink); background: rgba(255, 183, 3, 0.22); border: 1px solid rgba(232, 89, 12, 0.3); }
+.skills-grid > div:nth-child(2) .skill-tag { background: rgba(217, 87, 124, 0.16); border-color: rgba(217, 87, 124, 0.4); }
+.skills-grid > div:nth-child(3) .skill-tag { background: rgba(47, 143, 78, 0.16); border-color: rgba(47, 143, 78, 0.4); }
+.skills-grid > div:nth-child(4) .skill-tag { background: rgba(122, 108, 255, 0.14); border-color: rgba(122, 108, 255, 0.38); }
+
+/* ---- Projects & certifications ---- */
+.projects, .certifications { color: var(--ink); }
+.project-card {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 16px 30px -18px rgba(150, 70, 10, 0.55);
+}
+.certifications .project-card {
+  background: rgba(255, 255, 255, 0.66);
+  border-top: 4px solid var(--leaf);
+  box-shadow: 0 16px 30px -18px rgba(30, 90, 50, 0.5);
+}
+.project-card:hover, .certifications .project-card:hover { box-shadow: 0 24px 40px -16px rgba(232, 89, 12, 0.5); }
+.project-card h3, .certifications .project-card h3 { color: var(--ink); }
+.project-card p { color: var(--ink-soft); }
+.project-card a, .certifications .project-card a { color: var(--orange); font-weight: 700; }
+.project-card a:hover { color: #c2410c; }
+
+/* ---- Contact ---- */
+.contact { padding: 28px; }
+.contact-container { padding-right: 0; gap: 20px; }
+.contact-text { max-width: 520px; }
+.contact-text h2 { margin-bottom: 6px; }
+.contact-text p, .contact-cta { color: var(--ink-soft); }
+.contact-links a {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--orange);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 20px -10px rgba(150, 70, 10, 0.6);
+}
+.contact-links a:hover { color: #fff; background: linear-gradient(135deg, #ff7a1a, #ffb703); transform: translateY(-4px) scale(1.08); }
+
+/* ---- Scroll button ---- */
+.scroll-button { background: linear-gradient(135deg, #ff7a1a, #ffb703); color: #fff; box-shadow: 0 8px 20px -6px rgba(232, 89, 12, 0.8); }
+
+@media (max-width: 700px) {
+  .app-content section:not(.body-section) { padding: 24px 14px; border-radius: 22px; }
+  .body-container { padding: 22px 18px; }
+  .hobby-card { width: 100%; max-width: 300px; }
+}
+
+/* room at the bottom so the meadow flowers aren't hidden behind the last panel */
+.meadow-spacer { height: 120px; }
+
+/* Certification titles: same colour whether or not they link out */
+.certifications .project-card h3,
+.certifications .project-card h3 a {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.certifications .project-card h3 a {
+  margin: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.certifications .project-card h3 a:hover { color: var(--orange); }

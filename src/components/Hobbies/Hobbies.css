@@ -1,99 +1,80 @@
-.hobbies-section {
-  padding: 60px 10px;
-  background-color: var(--bg-color);
-  text-align: center;
-}
-
-.hobbies-title {
-  font-size: 2.5rem;
-  margin-bottom: 40px;
-  color: #effffc;
-}
+.hobbies-section { padding: 40px 20px 50px; text-align: center; }
+.hobbies-title { font-size: 2.2rem; margin: 0; }
+.hobbies-sub { margin: 6px 0 36px; opacity: 0.8; }
 
 .hobbies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 25px;
-  max-width: 1100px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+  max-width: 1040px;
   margin: 0 auto;
+  justify-items: center;
 }
 
-.flip-card {
-  background-color: transparent;
-  width: 250px;
-  height: 300px;
-  perspective: 1000px;
-}
-
-.flip-card-inner {
+.hobby-card {
   position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.8s;
-  transform-style: preserve-3d;
-}
-
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-card-front,
-.flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: 15px;
+  width: 250px;
+  height: 380px;
+  border-radius: 28px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
+  text-align: left;
+  color: #fff8ee;
+  background: #3a2113;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 40px -18px rgba(120, 50, 10, 0.55);
+  outline: none;
+  transition: box-shadow 0.3s;
 }
+.hobby-card:hover, .hobby-card:focus-visible { box-shadow: 0 30px 50px -16px rgba(232, 89, 12, 0.6); }
 
-/* FRONT SIDE */
-.flip-card-front {
-  background-color: #1e2a3a;
-  color: white;
-  z-index: 2;
-}
-
-.background-image-hobby {
+.hobby-img {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
+  inset: 0;
   width: 100%;
+  height: 100%;
   object-fit: cover;
-  opacity: 0.82;
-  z-index: 0;
-  border-radius: 15px;
+  transition: transform 0.7s ease;
 }
+.hobby-card.open .hobby-img { transform: scale(1.12); }
 
-.icon-wrapper {
-  font-size: 3rem;
-  color: #00ffcc;
-  margin-bottom: 10px;
-  z-index: 1;
-}
-
-.flip-card-front h3 {
-  z-index: 1;
-}
-
-/* BACK SIDE */
-.flip-card-back {
-  background-color: #0d0f14;
-  color: white;
-  transform: rotateY(180deg);
-  box-shadow: 5px 5px 20px rgba(0, 255, 191, 0.356);
-  padding: 30px;
-  z-index: 1;
-  text-align: center;
+.hobby-shade {
   position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 140, 40, 0.1) 0%, rgba(90, 40, 15, 0.35) 45%, rgba(40, 18, 8, 0.9) 100%);
+  transition: background 0.4s;
+}
+.hobby-card.open .hobby-shade {
+  background: linear-gradient(180deg, rgba(255, 140, 40, 0.25) 0%, rgba(70, 30, 10, 0.78) 40%, rgba(35, 15, 6, 0.95) 100%);
 }
 
-.flip-card-back p {
-  font-size: 1rem;
-  line-height: 1.4;
+.hobby-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.hobby-card:hover .hobby-glare { opacity: 1; }
+
+.hobby-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7a1a, #ffb703);
+  box-shadow: 0 8px 18px -6px rgba(232, 89, 12, 0.8);
+}
+.hobby-badge img { width: 38px; height: 38px; object-fit: contain; }
+
+.hobby-flower { position: absolute; right: 6px; top: 0; transform-origin: 50% 100%; opacity: 0.95; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+
+.hobby-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 20px; }
+.hobby-info h3 { margin: 0 0 6px; font-size: 1.3rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.hobby-info p { margin: 0; overflow: hidden; font-size: 0.9rem; line-height: 1.5; color: #ffe9d2; }
+.hobby-hint { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #ffd08a; min-height: 1em; }
+.hint-tap { display: none; }
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-tap { display: block; }
 }

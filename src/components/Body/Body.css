@@ -95,3 +95,6 @@
   font-weight: 500;
   text-decoration: none;
 }
+
+.body-section { position: relative; overflow: hidden; }
+.body-container { position: relative; z-index: 1; }

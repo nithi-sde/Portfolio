@@ -106,3 +106,23 @@
     color: rgb(243, 237, 237)
   }
   
+.skill-category {
+  margin: 0 0 0.75rem;
+  color: #00ffcc;
+  font-size: 1.2rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.skill-tag {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 255, 204, 0.1);
+  border: 1px solid rgba(0, 255, 204, 0.3);
+  font-size: 0.9rem;
+}

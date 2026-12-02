@@ -26,8 +26,8 @@ export const hobbiesData = [
     description: "I read to grow, from self-improvement to deep tech. Topics like quantum computing fascinate me, pushing me to think beyond limits and explore new perspectives."
   },
   {
-    name: "",
-    icon: <img src={Cricket} alt="cricket icon" style={{ width: "85px", height: "85px" }} />,
+    name: "Cricket",
+    icon: <img src={Cricket} alt="cricket icon" />,
     image: batting,
     description: "Cricket isn't just a game to me, it's a mindset. Inspired by Dhoni, his words like ' TRUST THE PROCESS ' and ' I LIVE IN THE PRESENT WITH AN EYE IN FUTURE. ' constantly remind me to stay calm, focused, and resilient in every walk of life."
   }

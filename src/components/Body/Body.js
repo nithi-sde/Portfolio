@@ -1,26 +1,39 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import './Body.css';
 import profilePic from '../../assets/profPic.jpg';
 import { SiLeetcode } from "react-icons/si";
-import decor from '../../assets/tran.png';
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } };
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
 
 const Body = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const fade = useTransform(scrollYProgress, [0, 0.9], [1, 0.2]);
+
   return (
-    <section className="body-section" id="home">
-      <div className="body-container">
-        <div className="body-image">
+    <section className="body-section" id="home" ref={ref}>
+      <motion.div className="body-container" variants={container} initial="hidden" animate="show" style={{ opacity: fade }}>
+        <motion.div className="body-image" variants={item} style={{ y: imageY }}>
           <img src={profilePic} alt="Profile" className="profile-image" />
-        </div>
+        </motion.div>
 
-        <div className="body-content">
-          <h1>Hello, I'm Nithish Kumar</h1>
-          <p>Full Stack Developer | AI & Cybersecurity Enthusiast</p>
-          <p>
-            Hi, I’m Nithish Kumar, a passionate developer with interests in Full Stack Development, Cybersecurity, and Artificial Intelligence. 
-            I enjoy building meaningful digital experiences and learning new technologies.
-          </p>
+        <motion.div className="body-content" style={{ y: textY }}>
+          <motion.h1 variants={item}>Hello, I'm <span className="gradient-text">Nithish Kumar</span></motion.h1>
+          <motion.p variants={item}>Software Developer | AI Agent Builder | Compliance Engineer</motion.p>
+          <motion.p variants={item}>
+            Member Technical Staff at Zoho Corporation, building ServiceDesk Plus Cloud features and AI agents,
+            and leading ISO/CSA STAR compliance audits. Skilled in Java, React, Next.js and Spring Boot.
+            Open to relocation to the Netherlands.
+          </motion.p>
 
-          <div className="leetcode-badge">
+          <motion.div className="leetcode-badge" variants={item}>
   <div className="leetcode-stats">
     <SiLeetcode color="#FFA116" size="1.5em" style={{ marginRight: "8px" }} />
     <strong>115+ LeetCode Problems Solved</strong>
@@ -34,11 +47,9 @@ const Body = () => {
       See My Coding Progress...
     </a>
   </div>
-</div>
-
-          <img src={decor} alt="Decor" className="decor-img" />
-        </div>
-      </div>
+</motion.div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };
