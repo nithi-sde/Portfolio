@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.f58f0eab.css",
-    "main.js": "/Portfolio/static/js/main.7703db40.js",
+    "main.css": "/Portfolio/static/css/main.98115975.css",
+    "main.js": "/Portfolio/static/js/main.130a3e75.js",
     "static/js/453.acca0757.chunk.js": "/Portfolio/static/js/453.acca0757.chunk.js",
     "static/media/music-walk.jpg": "/Portfolio/static/media/music-walk.0adeaaaed406e89517b9.jpg",
     "static/media/snow-explore.jpg": "/Portfolio/static/media/snow-explore.dfde52232a01e1c7aa19.jpg",
@@ -9,12 +9,12 @@
     "static/media/friends.jpg": "/Portfolio/static/media/friends.75187cc4bd7ac3816979.jpg",
     "static/media/profPic.jpg": "/Portfolio/static/media/profPic.6348b7ba4be9a5995124.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.f58f0eab.css.map": "/Portfolio/static/css/main.f58f0eab.css.map",
-    "main.7703db40.js.map": "/Portfolio/static/js/main.7703db40.js.map",
+    "main.98115975.css.map": "/Portfolio/static/css/main.98115975.css.map",
+    "main.130a3e75.js.map": "/Portfolio/static/js/main.130a3e75.js.map",
     "453.acca0757.chunk.js.map": "/Portfolio/static/js/453.acca0757.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f58f0eab.css",
-    "static/js/main.7703db40.js"
+    "static/css/main.98115975.css",
+    "static/js/main.130a3e75.js"
   ]
 }
