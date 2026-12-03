@@ -1,21 +1,20 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.d5a489f3.css",
-    "main.js": "/Portfolio/static/js/main.6949d7fc.js",
+    "main.css": "/Portfolio/static/css/main.f58f0eab.css",
+    "main.js": "/Portfolio/static/js/main.7703db40.js",
     "static/js/453.acca0757.chunk.js": "/Portfolio/static/js/453.acca0757.chunk.js",
-    "static/media/try.png": "/Portfolio/static/media/try.c00a606cd3ac05a83989.png",
-    "static/media/BatsmanHIcon.png": "/Portfolio/static/media/BatsmanHIcon.784bb9155072d24851a5.png",
-    "static/media/beachtran.jpg": "/Portfolio/static/media/beachtran.744035568ef5d0f88932.jpg",
-    "static/media/tran.png": "/Portfolio/static/media/tran.67db3496be58c31df9b1.png",
-    "static/media/battingPic.jpg": "/Portfolio/static/media/battingPic.7d492e197bd03692a49a.jpg",
+    "static/media/music-walk.jpg": "/Portfolio/static/media/music-walk.0adeaaaed406e89517b9.jpg",
+    "static/media/snow-explore.jpg": "/Portfolio/static/media/snow-explore.dfde52232a01e1c7aa19.jpg",
+    "static/media/dhoni.jpg": "/Portfolio/static/media/dhoni.e5479e9565b48a1b6fb2.jpg",
+    "static/media/friends.jpg": "/Portfolio/static/media/friends.75187cc4bd7ac3816979.jpg",
     "static/media/profPic.jpg": "/Portfolio/static/media/profPic.6348b7ba4be9a5995124.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.d5a489f3.css.map": "/Portfolio/static/css/main.d5a489f3.css.map",
-    "main.6949d7fc.js.map": "/Portfolio/static/js/main.6949d7fc.js.map",
+    "main.f58f0eab.css.map": "/Portfolio/static/css/main.f58f0eab.css.map",
+    "main.7703db40.js.map": "/Portfolio/static/js/main.7703db40.js.map",
     "453.acca0757.chunk.js.map": "/Portfolio/static/js/453.acca0757.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d5a489f3.css",
-    "static/js/main.6949d7fc.js"
+    "static/css/main.f58f0eab.css",
+    "static/js/main.7703db40.js"
   ]
 }
