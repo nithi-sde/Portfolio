@@ -67,7 +67,6 @@
 }
 .hobby-badge img { width: 38px; height: 38px; object-fit: contain; }
 
-.hobby-flower { position: absolute; right: 6px; top: 0; transform-origin: 50% 100%; opacity: 0.95; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
 
 .hobby-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 20px; }
 .hobby-info h3 { margin: 0 0 6px; font-size: 1.3rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }

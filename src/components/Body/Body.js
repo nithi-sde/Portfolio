@@ -36,7 +36,7 @@ const Body = () => {
           <motion.div className="leetcode-badge" variants={item}>
   <div className="leetcode-stats">
     <SiLeetcode color="#FFA116" size="1.5em" style={{ marginRight: "8px" }} />
-    <strong>115+ LeetCode Problems Solved</strong>
+    <strong>195+ LeetCode Problems Solved</strong>
   </div>
   <div className="leetcode-link">
     <a 

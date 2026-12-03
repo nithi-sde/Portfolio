@@ -40,10 +40,12 @@ const Projects = () => {
     {
       title: "BSI Certified Internal Auditor - ISMS and QMS",
       description: "ISO 27001 & ISO 9001",
+      link: "https://drive.google.com/file/d/1sj2F5x8HXM0imDypxmZR0xiOIKIHCLUm/view?usp=sharing",
     },
     {
       title: "CSA STAR Lead Auditor",
       description: "Cloud Security Alliance",
+      link: "https://drive.google.com/file/d/1s9gsyqH1FcSzqP4_FWm8vGEJpwNKEy87/view?usp=sharing",
     },
     {
       title: "Ideathon - 🥈 2nd Prize",
@@ -65,7 +67,10 @@ const Projects = () => {
   return (
     <>
       <section className="projects" id="projects" data-milestone="Projects" data-sub="Things I built">
-        <Reveal><h2>Projects</h2></Reveal>
+        <Reveal>
+          <h2>Projects from My College Days</h2>
+          <p className="projects-sub">Hands-on builds from my college years</p>
+        </Reveal>
         <div className="project-grid">
           {projectList.map((project, index) => (
             <Reveal key={index} delay={(index % 3) * 0.1}>

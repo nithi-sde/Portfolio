@@ -3,9 +3,6 @@ import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } fr
 import "./Hobbies.css";
 import { hobbiesData } from "./HobbiesData";
 import Reveal from "../Motion/Reveal";
-import Flower from "../Scene/Flower";
-
-const FLOWERS = ["cosmos", "sunflower", "poppy", "bluebell"];
 
 const HobbyCard = ({ hobby, index }) => {
   const ref = useRef(null);
@@ -40,11 +37,10 @@ const HobbyCard = ({ hobby, index }) => {
         tabIndex={0}
         whileHover={{ y: -8 }}
       >
-        <img className="hobby-img" src={hobby.image} alt="" />
+        <img className="hobby-img" src={hobby.image} alt="" style={hobby.imagePosition ? { objectPosition: hobby.imagePosition } : undefined} />
         <div className="hobby-shade" />
         <motion.div className="hobby-glare" style={{ background: glare }} />
         <div className="hobby-badge">{hobby.icon}</div>
-        <Flower type={FLOWERS[index % FLOWERS.length]} h={90} scale={0.9} className="hobby-flower" />
 
         <div className="hobby-info">
           <h3>{hobby.name}</h3>

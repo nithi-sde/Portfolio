@@ -3,21 +3,22 @@ import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } fr
 import './Trail.css';
 
 const W = 72;
-const MAX_ALTITUDE = 3200; // metres, purely decorative
+const MAX_ALTITUDE = 3200; // summit height in metres, purely decorative
+const CAP = 0.8; // the hiker never gets past 80% of the trail: the summit is still ahead
 const xAt = (t) => W / 2 + 13 * Math.sin(t * Math.PI * 5);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const Hiker = () => (
   <svg className="hiker" width="40" height="52" viewBox="0 0 40 52" aria-hidden="true">
-    <line className="leg leg-a" x1="20" y1="34" x2="16" y2="49" stroke="#3a2113" strokeWidth="4" strokeLinecap="round" />
-    <line className="leg leg-b" x1="24" y1="34" x2="29" y2="48" stroke="#3a2113" strokeWidth="4" strokeLinecap="round" />
-    <line x1="30" y1="22" x2="36" y2="51" stroke="#6b4430" strokeWidth="2" strokeLinecap="round" />
-    <rect x="9" y="17" width="10" height="17" rx="3" fill="#e8590c" />
-    <rect x="15" y="16" width="11" height="19" rx="5" fill="#1f5f6f" />
-    <line x1="25" y1="22" x2="31" y2="25" stroke="#1f5f6f" strokeWidth="3.5" strokeLinecap="round" />
-    <circle cx="22" cy="10" r="5.5" fill="#f1c27d" />
-    <path d="M16 9 Q22 0 28 9 Z" fill="#e8590c" />
-    <line x1="15" y1="9.5" x2="31" y2="9.5" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" />
+    <g fill="#fff1de" stroke="#fff1de" strokeLinecap="round" strokeLinejoin="round">
+      <line className="leg leg-a" x1="21" y1="32" x2="17" y2="48" strokeWidth="4.2" />
+      <line className="leg leg-b" x1="24" y1="32" x2="30" y2="47" strokeWidth="4.2" />
+      <line x1="30" y1="21" x2="36" y2="51" strokeWidth="1.6" opacity="0.85" />
+      <rect x="9" y="15" width="11" height="18" rx="4" stroke="none" />
+      <path d="M16 15 Q27 13 26 24 L25 34 L16 34 Z" stroke="none" />
+      <line x1="25" y1="21" x2="31" y2="24" strokeWidth="3" />
+      <circle cx="22" cy="9" r="5" stroke="none" />
+    </g>
   </svg>
 );
 
@@ -61,7 +62,7 @@ const Trail = () => {
   // Flags are spaced evenly along the trail; the hiker's position is interpolated
   // between them so he reaches each flag exactly when its section is on screen.
   const n = marks.length;
-  const vis = marks.map((_, i) => (i + 1) / n);
+  const vis = marks.map((_, i) => (CAP * (i + 1)) / n);
   const toFrac = (pv) => {
     let prevT = 0, prevV = 0;
     for (let i = 0; i < n; i++) {
@@ -69,7 +70,7 @@ const Trail = () => {
       if (pv <= t) return prevV + ((pv - prevT) / (t - prevT)) * (vis[i] - prevV);
       prevT = t; prevV = vis[i];
     }
-    return n ? 1 : pv;
+    return n ? CAP : pv;
   };
   const f = toFrac(p);
 
@@ -80,7 +81,7 @@ const Trail = () => {
     if (active === lastActive.current) return;
     lastActive.current = active;
     if (active < 0 || !marks[active]) { setToast(null); return; }
-    setToast({ ...marks[active], k: active, y: H * (1 - (active + 1) / marks.length) });
+    setToast({ ...marks[active], k: active, y: H * (1 - (CAP * (active + 1)) / marks.length) });
     const id = setTimeout(() => setToast(null), 3000);
     return () => clearTimeout(id);
   }, [active, marks, H]);
@@ -101,7 +102,7 @@ const Trail = () => {
     <aside className="trail" aria-label="Climb progress">
       <div className="trail-alt">
         <span className="trail-alt-label">Altitude</span>
-        <strong>{altitude.toLocaleString()} m</strong>
+        <strong className="trail-alt-top">∞</strong>
       </div>
       <div className="trail-body" style={{ width: W, height: H }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
@@ -110,11 +111,11 @@ const Trail = () => {
               <rect x="0" y={hy} width={W} height={H - hy + 2} />
             </clipPath>
             <linearGradient id="trailGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#2f8f4e" />
-              <stop offset="1" stopColor="#ff7a1a" />
+              <stop offset="0" stopColor="#c9743c" />
+              <stop offset="1" stopColor="#ffd08a" />
             </linearGradient>
           </defs>
-          <path d={d} fill="none" stroke="rgba(90,50,20,0.28)" strokeWidth="4" strokeDasharray="2 7" strokeLinecap="round" />
+          <path d={d} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="4" strokeDasharray="2 7" strokeLinecap="round" />
           <path d={d} fill="none" stroke="url(#trailGrad)" strokeWidth="5" strokeLinecap="round" clipPath="url(#trailClip)" />
         </svg>
 
@@ -127,13 +128,22 @@ const Trail = () => {
             title={m.sub ? `${m.label} · ${m.sub}` : m.label}
             aria-label={`Jump to ${m.label}`}
           >
-            <span className="flag-pole" />
-            <span className="flag-cloth" />
+            <span className="flag-dot" />
           </button>
         ))}
 
+        <div className="summit" style={{ left: xAt(1), top: 0 }} title="The summit: the view is still ahead">
+          <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true">
+            <path d="M1 25 L12 8 L17 16 L23 10 L33 25 Z" fill="rgba(255,241,222,0.14)" stroke="rgba(255,241,222,0.7)" strokeWidth="1.3" strokeLinejoin="round" />
+            <path d="M12 8 L9.4 12 L12 11 L13.6 12.4 Z" fill="#fff1de" />
+            <line x1="12" y1="8" x2="12" y2="-6" stroke="#fff1de" strokeWidth="1.5" strokeLinecap="round" />
+            <path className="summit-flag" d="M12 -6 L23 -2.5 L12 1 Z" fill="#f0a04b" />
+          </svg>
+        </div>
+
         <div className="hiker-wrap" style={{ left: hx, top: hy }}>
           <Hiker />
+          <div className="hiker-alt">{altitude.toLocaleString()} m</div>
         </div>
 
         <AnimatePresence>

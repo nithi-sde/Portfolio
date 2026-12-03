@@ -3,15 +3,15 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #ff7a1a, #ffb703, #2f8f4e);
+  height: 2px;
+  background: linear-gradient(90deg, #c9743c, #f0a04b, #ffd08a);
   transform-origin: 0 50%;
   z-index: 1000;
 }
 
 
 .gradient-text {
-  background: linear-gradient(90deg, #e8590c, #ff8a3d, #d9577c, #e8590c);
+  background: linear-gradient(90deg, #f0a04b, #ffd9a5, #f0a04b);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

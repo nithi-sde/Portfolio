@@ -12,7 +12,7 @@ const About = () => {
       </p>
        <div className="leetcode-badge">
     <SiLeetcode color="#FFA116" size="1.3em" style={{ marginRight: "8px" }} />
-    <strong>115+ LeetCode Problems Solved</strong> —{" "}
+    <strong>195+ LeetCode Problems Solved</strong> —{" "}
     <a 
       href="https://leetcode.com/u/nithish_sat/" 
       target="_blank" 
