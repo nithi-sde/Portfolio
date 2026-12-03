@@ -56,7 +56,6 @@
 }
 .trail-toast span { opacity: 0.8; font-size: 0.7rem; }
 
-@media (max-width: 1000px) { .trail { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hiker, .leg { animation: none; } }
 
 .summit { position: absolute; width: 0; height: 0; display: flex; flex-direction: column; align-items: center; }
@@ -73,3 +72,17 @@
   background: rgba(14, 16, 24, 0.82); border: 1px solid rgba(240, 160, 75, 0.35); border-radius: 8px; white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) { .summit-flag { animation: none; } }
+
+/* ---- Mobile / tablet: slim horizontal trail fixed at the bottom ---- */
+.trail.horizontal {
+  left: 10px; right: 66px; top: auto; bottom: 12px; width: auto; transform: none;
+  padding: 24px 14px 8px; border-radius: 18px; z-index: 900;
+}
+.trail.horizontal .trail-alt, .trail.horizontal .trail-base { display: none; }
+.trail.horizontal .trail-body { margin-top: 0; }
+.trail.horizontal .hiker { width: 30px; height: 39px; left: -15px; top: -37px; }
+.trail.horizontal .hiker-alt { top: -58px; font-size: 0.6rem; width: 48px; left: -24px; }
+.trail.horizontal .summit svg { top: -30px; }
+.summit-inf { position: absolute; left: -10px; width: 20px; top: -62px; text-align: center; font-size: 1rem; line-height: 1; color: #ffd08a; text-shadow: 0 0 8px rgba(240, 160, 75, 0.8); }
+.trail.horizontal .trail-toast { font-size: 0.72rem; padding: 6px 10px; }
+.trail.horizontal .flag-dot { width: 9px; height: 9px; left: -4.5px; top: -4.5px; }

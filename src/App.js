@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import './App.css';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Body/Body';
@@ -16,13 +16,6 @@ import Trail from './components/Trail/Trail';
 import './theme.css';
 
 const App = () => {
-  useEffect(() => {
-    const isMobile = window.innerWidth <= 768;
-    if (isMobile) {
-      alert("Nithish.Dev : I would suggest using desktop for better experience. Still, do you want to continue?");
-    }
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <Scene />

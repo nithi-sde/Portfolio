@@ -15,7 +15,11 @@ const HobbyCard = ({ hobby, index }) => {
   const gy = useTransform(my, [-0.5, 0.5], ["0%", "100%"]);
   const glare = useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, rgba(255,255,255,0.4), transparent 55%)`;
 
+  // Touch screens have no hover: a tap fires a fake mouseenter AND a click, which cancel out.
+  const canHover = () => window.matchMedia("(hover: hover)").matches;
+
   const onMove = (e) => {
+    if (!canHover()) return;
     const r = ref.current.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -29,13 +33,13 @@ const HobbyCard = ({ hobby, index }) => {
         className={`hobby-card ${open ? "open" : ""}`}
         style={{ rotateX, rotateY, transformPerspective: 900 }}
         onMouseMove={onMove}
-        onMouseEnter={() => setOpen(true)}
+        onMouseEnter={() => canHover() && setOpen(true)}
         onMouseLeave={reset}
-        onFocus={() => setOpen(true)}
+        onFocus={() => canHover() && setOpen(true)}
         onBlur={() => setOpen(false)}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => !canHover() && setOpen((o) => !o)}
         tabIndex={0}
-        whileHover={{ y: -8 }}
+        whileHover={canHover() ? { y: -8 } : undefined}
       >
         <img className="hobby-img" src={hobby.image} alt="" style={hobby.imagePosition ? { objectPosition: hobby.imagePosition } : undefined} />
         <div className="hobby-shade" />

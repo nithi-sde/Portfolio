@@ -160,18 +160,57 @@ body {
 
 .meadow-spacer { height: 40px; }
 
-@media (max-width: 700px) {
-  .app-content section:not(.body-section) { padding: 26px 16px; border-radius: 16px; }
-  .body-container { padding: 22px 18px; }
-  .body-content h1 { font-size: 2.1rem; }
-  .hobby-card { width: 100%; max-width: 300px; }
+/* ===== Responsive ===== */
+.hobbies-grid > div { width: 100%; max-width: 270px; }
+.hobby-card { width: 100%; }
+@media (hover: none) { .custom-tooltip { display: none; } }
+
+@media (max-width: 1000px) {
+  .app-content { padding: 0 12px; }
+  .body-section { padding: 28px 0 12px; }
+  .meadow-spacer { height: 120px; }
 }
 
-/* equal-height cards in each grid */
+@media (max-width: 700px) {
+  .navbar { padding: 12px 14px; flex-wrap: wrap; gap: 4px 12px; }
+  .logo { font-size: 1.05rem; }
+  .nav-links { gap: 12px; flex-wrap: wrap; }
+  .nav-links a { font-size: 0.82rem; }
+
+  .app-content section:not(.body-section) { padding: 26px 16px; border-radius: 16px; margin: 18px auto; }
+  .body-container { padding: 20px 18px; gap: 22px; }
+  .body-image { width: 100%; height: auto; }
+  .profile-image { aspect-ratio: 1 / 1; object-position: top; }
+  .body-content { flex: none; width: 100%; }
+  .body-content h1 { font-size: 2rem; }
+  .body-content p { font-size: 1rem; }
+
+  .experience { padding: 26px 14px; }
+  .experience h2, .skills-title, .projects h2, .certifications h2, .hobbies-title, .contact-text h2 { font-size: 1.6rem; }
+  .timeline { margin-left: 6px; padding-left: 12px; }
+  .timeline-content { padding-left: 10px; }
+  .timeline-content ul { padding-left: 16px; }
+
+  .project-grid { gap: 16px; }
+  .project-grid > div { width: 100%; max-width: 420px; }
+  .project-card, .certifications .project-card { width: 100%; }
+
+  .hobbies-section { padding: 26px 14px 30px; }
+  .hobbies-grid { gap: 22px; }
+  .hobbies-grid > div { max-width: 320px; }
+
+  .contact { padding: 24px 16px; }
+  .contact-container { flex-direction: column; align-items: flex-start; }
+  .contact-links { align-items: flex-start; }
+  .contact-cta { text-align: left; margin-left: 0; }
+  .contact-links-icons { gap: 18px; }
+}
+
+/* ===== Cards: equal height per row, aligned titles ===== */
 .project-grid { align-items: stretch; }
 .project-grid > div { display: flex; }
 .project-grid > div > .project-card { flex: 1; box-sizing: border-box; }
-
-/* keep certification titles and descriptions aligned across cards (emoji no longer shifts the line) */
 .certifications .project-card h3 { line-height: 1.35; min-height: 2.7em; display: flex; align-items: flex-start; }
-.certifications .project-card h3 a { line-height: 1.35; }
+.certifications .project-card h3 a { color: var(--ink); font-weight: 600; margin: 0; text-decoration: none; line-height: 1.35; }
+.certifications .project-card h3 a:hover { color: var(--amber); }
+@media (max-width: 700px) { .certifications .project-card h3 { min-height: 0; } }
