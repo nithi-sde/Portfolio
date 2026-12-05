@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import './Body.css';
-import profilePic from '../../assets/profile.jpg';
+import avatar from '../../assets/avatar.jpg';
 import { SiLeetcode } from "react-icons/si";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } };
@@ -13,15 +13,28 @@ const item = {
 const Body = () => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const figureScale = useTransform(scrollYProgress, [0, 1], [1, 1.22]);
+  const figureY = useTransform(scrollYProgress, [0, 1], ['0%', '-7%']);
+  const glow = useTransform(scrollYProgress, [0, 1], [0.15, 0.7]);
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -5]);
+  const chip1Y = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const chip2Y = useTransform(scrollYProgress, [0, 1], [0, -130]);
+  const chip3Y = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const fade = useTransform(scrollYProgress, [0, 0.9], [1, 0.2]);
 
   return (
     <section className="body-section" id="home" ref={ref}>
       <motion.div className="body-container" variants={container} initial="hidden" animate="show" style={{ opacity: fade }}>
-        <motion.div className="body-image" variants={item} style={{ y: imageY }}>
-          <img src={profilePic} alt="Nithish Kumar" className="profile-image" style={{ objectPosition: "50% 22%" }} />
+        <motion.div className="body-image" variants={item} style={{ y: imageY, rotate: cardRotate }}>
+          <div className="avatar-frame">
+            <motion.img src={avatar} alt="Nithish Kumar" className="profile-image avatar-img" style={{ scale: figureScale, y: figureY }} />
+            <motion.div className="avatar-glow" style={{ opacity: glow }} />
+          </div>
+          <motion.span className="avatar-chip chip-a" style={{ y: chip1Y }}>Java · Spring Boot</motion.span>
+          <motion.span className="avatar-chip chip-b" style={{ y: chip2Y }}>AI Agents</motion.span>
+          <motion.span className="avatar-chip chip-c" style={{ y: chip3Y }}>ISO · CSA STAR</motion.span>
         </motion.div>
 
         <motion.div className="body-content" style={{ y: textY }}>

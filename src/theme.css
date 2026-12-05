@@ -214,3 +214,18 @@ body {
 .certifications .project-card h3 a { color: var(--ink); font-weight: 600; margin: 0; text-decoration: none; line-height: 1.35; }
 .certifications .project-card h3 a:hover { color: var(--amber); }
 @media (max-width: 700px) { .certifications .project-card h3 { min-height: 0; } }
+
+/* Avatar hero card */
+.body-image { position: relative; width: 300px; height: 440px; flex-shrink: 0; }
+.avatar-frame { position: relative; width: 100%; height: 100%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 24px 50px -20px rgba(0,0,0,0.8); }
+.avatar-frame .profile-image { border: 0; box-shadow: none; border-radius: 0; object-position: 50% 30%; transform-origin: 50% 30%; }
+.avatar-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 80% 30%, rgba(255,150,60,0.55), transparent 55%); mix-blend-mode: screen; }
+.avatar-chip { position: absolute; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--ink); background: rgba(14,16,24,0.7); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(0,0,0,0.7); }
+.chip-a { left: -26px; top: 22%; }
+.chip-b { right: -22px; top: 52%; color: var(--amber); }
+.chip-c { left: -18px; bottom: 12%; }
+@media (max-width: 1000px) {
+  .body-image { width: min(300px, 78%); height: auto; aspect-ratio: 5 / 7.4; margin: 0 auto; }
+  .avatar-frame .profile-image { aspect-ratio: auto; object-position: 50% 30%; }
+  .chip-a { left: -8px; } .chip-b { right: -8px; } .chip-c { left: -4px; }
+}
