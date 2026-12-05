@@ -1,20 +1,20 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.98115975.css",
-    "main.js": "/Portfolio/static/js/main.130a3e75.js",
+    "main.css": "/Portfolio/static/css/main.4fbd9477.css",
+    "main.js": "/Portfolio/static/js/main.18dd6294.js",
     "static/js/453.acca0757.chunk.js": "/Portfolio/static/js/453.acca0757.chunk.js",
+    "static/media/avatar.png": "/Portfolio/static/media/avatar.033c0f67d299f710ff9a.png",
     "static/media/music-walk.jpg": "/Portfolio/static/media/music-walk.0adeaaaed406e89517b9.jpg",
     "static/media/snow-explore.jpg": "/Portfolio/static/media/snow-explore.dfde52232a01e1c7aa19.jpg",
     "static/media/dhoni.jpg": "/Portfolio/static/media/dhoni.e5479e9565b48a1b6fb2.jpg",
     "static/media/friends.jpg": "/Portfolio/static/media/friends.75187cc4bd7ac3816979.jpg",
-    "static/media/profPic.jpg": "/Portfolio/static/media/profPic.6348b7ba4be9a5995124.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.98115975.css.map": "/Portfolio/static/css/main.98115975.css.map",
-    "main.130a3e75.js.map": "/Portfolio/static/js/main.130a3e75.js.map",
+    "main.4fbd9477.css.map": "/Portfolio/static/css/main.4fbd9477.css.map",
+    "main.18dd6294.js.map": "/Portfolio/static/js/main.18dd6294.js.map",
     "453.acca0757.chunk.js.map": "/Portfolio/static/js/453.acca0757.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.98115975.css",
-    "static/js/main.130a3e75.js"
+    "static/css/main.4fbd9477.css",
+    "static/js/main.18dd6294.js"
   ]
 }
