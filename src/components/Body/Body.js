@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import './Body.css';
-import profilePic from '../../assets/profPic.jpg';
+import profilePic from '../../assets/profile.jpg';
 import { SiLeetcode } from "react-icons/si";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } };
@@ -21,7 +21,7 @@ const Body = () => {
     <section className="body-section" id="home" ref={ref}>
       <motion.div className="body-container" variants={container} initial="hidden" animate="show" style={{ opacity: fade }}>
         <motion.div className="body-image" variants={item} style={{ y: imageY }}>
-          <img src={profilePic} alt="Profile" className="profile-image" />
+          <img src={profilePic} alt="Nithish Kumar" className="profile-image" style={{ objectPosition: "50% 22%" }} />
         </motion.div>
 
         <motion.div className="body-content" style={{ y: textY }}>
@@ -30,7 +30,7 @@ const Body = () => {
           <motion.p variants={item}>
             Member Technical Staff at Zoho Corporation, building ServiceDesk Plus Cloud features and AI agents,
             and leading ISO/CSA STAR compliance audits. Skilled in Java, React, Next.js and Spring Boot.
-            Open to relocation to the Netherlands.
+            Open to relocation anywhere in the world.
           </motion.p>
 
           <motion.div className="leetcode-badge" variants={item}>
